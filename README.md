@@ -163,3 +163,16 @@ Pour lancer toute la suite de tests :
 ```bash
 python -m pytest -q
 ```
+
+### Exemple de sortie JSON (`export_summary_json`)
+
+```json
+{
+  "Agadir": {
+    "temperature_mean": 15.0,
+    "temperature_min": 10.0,
+    "temperature_max": 20.0,
+    "count": 2
+  }
+}
+```

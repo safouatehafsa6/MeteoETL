@@ -56,3 +56,10 @@ def test_sur_echantillon(tmp_path):
     data = export_summary_json(df, tmp_path / "sample.json")
     assert "Agadir" in data
     assert sum(v["count"] for v in data.values()) == len(df)
+
+
+def test_retour_correspond_fichier_json(tmp_path):
+    out = tmp_path / "summary_check.json"
+    returned = export_summary_json(make_df(), out)
+    with out.open("r", encoding="utf-8") as f:
+        assert returned == json.load(f)

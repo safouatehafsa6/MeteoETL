@@ -132,3 +132,47 @@ Chaque fonctionnalité est développée sur une branche `feature/*` dédiée, ac
 - **Documentaliste :** CHEMMAOUI Meryem
 
 Pour participer au projet ou consulter les règles de contribution (GitFlow, conventions de commits, ordre des relectures), veuillez consulter le fichier [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## Export JSON du résumé météo
+
+Contribution externe de l'équipe **E2 (LogAnalytics)**.
+
+Le module `src/export_json.py` expose la fonction `export_summary_json(df, out_path)`. Elle prend un DataFrame pandas (colonnes `date, station, temperature, humidity, pressure, wind_speed`) et écrit dans `out_path` un fichier JSON contenant, **par station** :
+
+- la température moyenne
+- la température minimale
+- la température maximale
+- le nombre d'enregistrements
+
+### Exécution
+
+```bash
+python -c "import pandas as pd; from src.export_json import export_summary_json; export_summary_json(pd.read_csv('data/sample/meteo_sample.csv'), 'out/summary.json')"
+```
+
+Le résultat est écrit dans `out/summary.json`.
+
+### Tests
+
+```bash
+python -m pytest tests/test_export_json.py -q
+```
+
+Pour lancer toute la suite de tests :
+
+```bash
+python -m pytest -q
+```
+
+### Exemple de sortie JSON (`export_summary_json`)
+
+```json
+{
+  "Agadir": {
+    "temperature_mean": 15.0,
+    "temperature_min": 10.0,
+    "temperature_max": 20.0,
+    "count": 2
+  }
+}
+```

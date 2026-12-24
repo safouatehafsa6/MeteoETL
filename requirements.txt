@@ -3,3 +3,5 @@ matplotlib
 pytest
 pyyaml
 
+sqlalchemy
+psycopg2-binary

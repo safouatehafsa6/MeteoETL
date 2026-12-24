@@ -56,3 +56,14 @@ def station_daily(station_id: str, limit: int = 30):
     if not result:
         raise HTTPException(status_code=404, detail="station not found")
     return result
+
+@app.get("/stations")
+def stations():
+    try:
+        with db().connect() as conn:
+            rows = conn.execute(
+                text("SELECT DISTINCT station FROM meteo_daily ORDER BY station")
+            )
+            return [r[0] for r in rows]
+    except Exception:
+        raise HTTPException(status_code=503, detail="database unavailable")

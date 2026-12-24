@@ -37,3 +37,13 @@ def test_ready_returns_503_without_database(monkeypatch):
 
     monkeypatch.setattr(main, "db", boom)
     assert client.get("/ready").status_code == 503
+
+
+def test_stations_returns_503_without_database(monkeypatch):
+    import api.main as main
+
+    def boom():
+        raise RuntimeError("no db")
+
+    monkeypatch.setattr(main, "db", boom)
+    assert client.get("/stations").status_code == 503

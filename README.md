@@ -119,6 +119,7 @@ Chaque fonctionnalité est développée sur une branche `feature/*` dédiée, ac
 | **Chargement SQLite** | `feature/sqlite-load` | `src/sqlite_load.py` | Sauvegarde des données transformées dans une base SQLite | **SAFOUATE Hafsa** |
 | **Visualisation** | `feature/charts` | `src/charts.py` | Génération des graphiques météo (export PNG via `matplotlib`) | **HAMOUCHI Zineb** |
 | **Configuration YAML** | `feature/config-yaml` | `src/config.py` | Lecture centralisée des paramètres et seuils via `config.yaml` | **EL HARIRY Soukaina** |
+| **API FastAPI** | `feature/api` | `api/main.py` | Routes /health, /ready, /version et /stations/{id}/daily | **TAIR Zahra** |
 
 ### 🤝 Contribution externe (Anneau inter-équipes)
 - **Équipe E2 (`LogAnalytics`)** : *[À compléter lors de la fusion de la PR externe de l'équipe E2]*

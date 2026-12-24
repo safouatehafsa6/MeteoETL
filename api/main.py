@@ -1,7 +1,7 @@
 import os
 import socket
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from sqlalchemy import text
 
 from src.db import get_engine
@@ -42,7 +42,7 @@ def version():
 
 
 @app.get("/stations/{station_id}/daily")
-def station_daily(station_id: str, limit: int = 30):
+def station_daily(station_id: str, limit: int = Query(30, ge=1, le=366)):
     query = text(
         "SELECT * FROM meteo_daily WHERE station = :s "
         "ORDER BY date DESC LIMIT :n"

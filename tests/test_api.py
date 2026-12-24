@@ -47,3 +47,40 @@ def test_stations_returns_503_without_database(monkeypatch):
 
     monkeypatch.setattr(main, "db", boom)
     assert client.get("/stations").status_code == 503
+
+
+def test_station_daily_rejects_invalid_limit():
+    assert client.get("/stations/Agadir/daily?limit=-1").status_code == 422
+    assert client.get("/stations/Agadir/daily?limit=0").status_code == 422
+    assert client.get("/stations/Agadir/daily?limit=1000").status_code == 422
+
+
+def test_station_daily_unknown_station_returns_404(monkeypatch):
+    import api.main as main
+
+    class FakeConn:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def execute(self, *args, **kwargs):
+            return []
+
+    class FakeEngine:
+        def connect(self):
+            return FakeConn()
+
+    monkeypatch.setattr(main, "db", lambda: FakeEngine())
+    assert client.get("/stations/Inconnue/daily").status_code == 404
+
+
+def test_station_daily_returns_503_without_database(monkeypatch):
+    import api.main as main
+
+    def boom():
+        raise RuntimeError("no db")
+
+    monkeypatch.setattr(main, "db", boom)
+    assert client.get("/stations/Agadir/daily").status_code == 503
